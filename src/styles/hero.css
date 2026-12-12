@@ -1,0 +1,102 @@
+.hero { padding: 10px; background: var(--bg-light); }
+
+/* =====================================================
+   Colours FITTED to the reference video frame (t = 0s).
+   Average error against the video: 1.4 / 255.
+   ===================================================== */
+.hero__frame {
+  position: relative; height: calc(100svh - 20px); min-height: 620px;
+  border-radius: 30px; overflow: hidden; color: #fff;
+  background:
+    /* right side is slightly darker */
+    radial-gradient(60% 100% at 100% 55%, rgba(12, 2, 34, 0.205), transparent 75%),
+    /* deep indigo, darker towards the bottom */
+    linear-gradient(180deg, #330b6f 0%, #27085e 40%, #1f064c 75%, #1c0740 100%);
+}
+
+.hero__bg { position: absolute; inset: 0; pointer-events: none; }
+
+/* violet glow, only in the top-left corner */
+.hero__blob--a {
+  position: absolute; inset: 0; transform-origin: 0 0;
+  background: radial-gradient(
+    64% 53.8% at 0% 0%,
+    rgba(122, 39, 200, 1) 0%,
+    rgba(122, 39, 200, 0.94) 25%,
+    rgba(122, 39, 200, 0.61) 50%,
+    rgba(122, 39, 200, 0.28) 75%,
+    rgba(122, 39, 200, 0) 100%
+  );
+  animation: glow-breathe 14s ease-in-out infinite alternate;
+}
+.hero__blob--b { display: none; } /* the video has no glow on the right */
+
+/* grey-lavender "floor" glow at the bottom */
+.hero__floor {
+  position: absolute; inset: 0; transform-origin: 49% 100%;
+  background: radial-gradient(
+    65.3% 44.2% at 49.2% 118.4%,
+    rgba(227, 197, 240, 1) 0%,
+    rgba(227, 197, 240, 1) 5.8%,
+    rgba(227, 197, 240, 0) 100%
+  );
+  animation: floor-breathe 10s ease-in-out infinite alternate;
+}
+
+.hero__inner {
+  position: relative; z-index: 2; height: 100%;
+  padding: clamp(78px, 11vh, 120px) 0 clamp(36px, 8vh, 80px) 5vw;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; column-gap: 4vw;
+}
+
+/* everything on the left shrinks together on scroll */
+.hero__left {
+  grid-column: 1; display: flex; flex-direction: column; justify-content: space-between;
+  will-change: transform, opacity, filter;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 8.4vw, 9.5rem); font-weight: 500;
+  letter-spacing: -0.035em; line-height: 0.93;
+}
+.hero__mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero__line { display: block; }
+.hero__line--dim { color: rgba(228, 210, 248, 0.56); }
+
+.hero__copy { max-width: min(34vw, 520px); display: flex; flex-direction: column; gap: 22px; }
+.hero__copy p { font-size: clamp(14px, 1.25vw, 18px); line-height: 1.55; color: rgba(255, 255, 255, 0.7); }
+
+.hero__actions { display: flex; gap: 12px; }
+.hero__actions .btn {
+  height: clamp(44px, 4.3vw, 56px); padding: 0 clamp(18px, 1.9vw, 26px);
+  font-size: clamp(13.5px, 1.25vw, 17px); border-radius: 14px;
+}
+
+.hero__trust {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 16px 7px 7px; border-radius: 999px;
+  font-size: clamp(12px, 1.1vw, 15px); color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+.hero__avatars { display: flex; }
+.hero__avatars i {
+  width: clamp(22px, 2.4vw, 30px); aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid rgba(70, 40, 120, 0.9); margin-left: -8px;
+}
+.hero__avatars i:first-child { margin-left: 0; }
+
+/* the card sits at 64% -> 89.5% of the frame, like in the video */
+.hero__side { grid-column: 2; align-self: center; justify-self: end; margin-right: 10.4vw; display: flex; justify-content: center; }
+.hero__slot { position: relative; width: clamp(220px, 25.6vw, 420px); aspect-ratio: 0.74; }
+.hero__caption { position: absolute; top: calc(100% + 26px); left: -8%; right: 0; text-align: right; }
+.hero__caption p { font-size: clamp(11px, 0.95vw, 14px); line-height: 1.5; color: rgba(255, 255, 255, 0.5); }
+
+@keyframes glow-breathe {
+  from { opacity: 0.96; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.04); }
+}
+@keyframes floor-breathe {
+  from { opacity: 0.96; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.02); }
+}

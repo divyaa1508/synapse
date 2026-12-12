@@ -1,0 +1,70 @@
+:root {
+  --bg-light: #f1f1f4;
+  --bg-dark: #05030a;
+  --ink: #0b0b0f;
+  --purple-300: #c4a5ff;
+  --purple-500: #7b2ff7;
+  --purple-900: #1a0640;
+  --font: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --space-xs: clamp(8px, 0.8vw, 12px);
+  --space-sm: clamp(12px, 1.2vw, 18px);
+  --space-md: clamp(20px, 2.4vw, 36px);
+  --space-lg: clamp(32px, 5vw, 80px);
+  --radius-frame: 30px;
+  --radius-card: 22px;
+  --t-fast: 0.25s;
+  --t-med: 0.5s;
+  --t-slow: 1s;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(14px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-light);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+  transition: transform 0.35s var(--ease), background 0.3s, box-shadow 0.3s;
+}
+
+.btn--light { background: #fff; color: #0b0b0f; box-shadow: 0 10px 30px rgba(20, 0, 60, 0.35); }
+.btn--dark { background: #0b0b0f; color: #fff; border-radius: 999px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
+.btn--glass {
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.btn--glass:hover { background: rgba(255, 255, 255, 0.18); }
+/* Ring cursor */
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 200;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid #fff; mix-blend-mode: difference;
+  pointer-events: none;
+}
+@media (pointer: coarse) { .cursor { display: none; } }
+html, body { overflow-x: clip; max-width: 100%; }
+img, canvas, svg { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

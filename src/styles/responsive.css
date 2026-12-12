@@ -1,0 +1,90 @@
+@media (max-width: 1100px) {
+  .hero__inner { grid-template-columns: 1fr 1fr; }
+  .cta__content { max-width: 60vw; }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .beyond__copy { width: 38vw; }
+  .footer__cols { gap: 40px; }
+}
+
+/* ---------- Phones: re-composed layouts ---------- */
+@media (max-width: 820px) {
+  :root { --card-w: 58vw; }
+
+  /* navbar + touch targets */
+  .nav__burger { width: 44px; height: 44px; }
+  .nav__panel a { padding: 14px 16px; }
+  .btn { min-height: 48px; }
+
+  /* hero */
+  .hero__frame { min-height: 760px; border-radius: 24px; }
+  .hero__inner {
+    grid-template-columns: 1fr; grid-template-rows: auto auto;
+    row-gap: 24px; padding: 96px 22px 28px;
+  }
+  .hero__left { grid-row: 1; gap: 28px; justify-content: flex-start; }
+  .hero__title { font-size: clamp(2.8rem, 14vw, 4.4rem); }
+  .hero__side { grid-column: 1; grid-row: 2; justify-content: flex-end; margin-right: 0; }
+  .hero__copy { max-width: none; }
+  .hero__slot { width: 46vw; }
+  .hero__caption { display: none; }
+
+  /* showcase */
+  .showcase__frame { border-radius: 24px; }
+  .showcase__track { font-size: 22vw; }
+  .showcase__cta { bottom: 5vh; }
+
+  /* beyond: title top, stats as a row under it, star centre, limit + copy at the bottom */
+  .dark-stack { border-radius: 24px; }
+  .beyond__title { font-size: 19vw; top: 14vh; }
+  .beyond__limit { font-size: 19vw; bottom: 22vh; right: 4vw; }
+  .beyond__copy { width: calc(100% - 10vw); bottom: 5vh; left: 5vw; }
+  .beyond__stats { top: 29vh; left: 5vw; right: auto; flex-direction: row; text-align: left; gap: 22px; }
+  .beyond__stat strong { font-size: 1.15rem; }
+  .beyond__stat span { font-size: 8.5px; max-width: 90px; }
+
+  /* work (card sizes come from SelectedWork.jsx) */
+  .work__label { top: 13vh; }
+  .work__inner { padding: 18px 18px; }
+  .work__view { opacity: 1; transform: none; } /* no hover on touch */
+
+  /* archive: fewer, bigger panels */
+  .arc__panel { --k: 2; }
+  .arc__panel[data-small] { display: none; }
+  .arc__head { top: 44%; }
+  .arc__head h2 { font-size: 2.4rem; }
+
+  /* final cta: text on top, object below */
+  .cta__frame { min-height: 760px; border-radius: 24px; }
+  .cta__content { max-width: none; padding: 12vh 6vw 4vh; }
+  .cta__title { font-size: 15vw; }
+  .cta__text { min-width: 0; max-width: 70vw; }
+  .cta__note { max-width: 70vw; }
+
+  /* footer */
+  .footer { padding-top: 56px; }
+  .footer__top { flex-direction: column; gap: 36px; }
+  .footer__word { font-size: 22vw; }
+  .footer__cols { width: 100%; justify-content: space-between; flex-wrap: wrap; row-gap: 28px; gap: 16px; }
+  .footer__bottom { flex-direction: column; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  .nav__cta { padding: 8px 14px; }
+  .hero__actions { flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .hero__title { font-size: 2.6rem; }
+  .nav { gap: 2px; }
+  .nav__cta { padding: 8px 12px; font-size: 12px; }
+  .beyond__stats { gap: 14px; }
+}
+
+/* ---------- Very large screens ---------- */
+@media (min-width: 1800px) {
+  .hero__inner, .cta__content { padding-left: 9vw; }
+  .footer { padding-left: 6vw; padding-right: 6vw; }
+}
